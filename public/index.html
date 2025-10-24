@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <meta charset="UTF-8" />
+  <title>Shared Background</title>
+  <script src="/socket.io/socket.io.js"></script>
+  <style>
+   html,
+   body {
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+    transition: background 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, sans-serif;
+   }
+  </style>
+ </head>
+ <body>
+  <div>Click anywhere to toggle the background for everyone!</div>
+
+  <script>
+   const socket = io()
+
+   socket.on("updateBackground", (isBlack) => {
+    document.body.style.background = isBlack ? "black" : "white"
+    document.body.style.color = isBlack ? "white" : "black"
+   })
+
+   document.body.addEventListener("click", () => {
+    socket.emit("toggleBackground")
+   })
+  </script>
+ </body>
+</html>
